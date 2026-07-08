@@ -1,7 +1,7 @@
 name: Delivery API Pipeline
 
 on:
-  push:
+  push: 
     branches:
       - main
   pull_request:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Executar Análise SAST (njsscan)
         uses: ajinabraham/njsscan-action@master
@@ -26,10 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configurar o Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: 'npm'
@@ -45,13 +45,17 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout do código
+        uses: actions/checkout@v5
+        
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: 'npm'
           
-      - run: npm install
+      - name: Instalar dependências
+        run: npm install
       
       - name: Executar Linter (ESLint)
         run: npm run lint --if-present
@@ -61,13 +65,17 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout do código
+        uses: actions/checkout@v5
+        
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: 'npm'
           
-      - run: npm install
-      
+      - name: Instalar dependências
+        run: npm install
+        
       - name: Executar Testes Unitários
         run: npm test --if-present
